@@ -1,0 +1,2097 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    Pocket Desk ITools
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f6fa;
+      color: #202440;
+      font:
+        15px/1.5 "Segoe UI",
+        Arial,
+        sans-serif;
+      --a: #6847d9;
+      --t: #f0ecff;
+      --b: #e5e6ef;
+      --m: #656981;
+      --g: #087455;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+      background: white;
+      border: 1px solid #dadce7;
+      border-radius: 10px;
+      padding: 10px 13px;
+      min-width: 0;
+    }
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      line-height: 1.5;
+    }
+    button:hover {
+      background: var(--t);
+      color: var(--a);
+    }
+    button:active {
+      transform: translateY(1px);
+    }
+    button.primary,
+    .primary:hover {
+      background: var(--a);
+      color: white;
+      border-color: transparent;
+    }
+    button.primary:hover {
+      filter: brightness(1.09);
+    }
+    :focus-visible {
+      outline: 3px solid #ad99ff;
+      outline-offset: 1px;
+    }
+    svg.i {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+    aside {
+      position: fixed;
+      background: white;
+      border-right: 1px solid var(--b);
+      width: 220px;
+      top: 0;
+      bottom: 0;
+      padding: 28px 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: 750;
+      letter-spacing: -1px;
+      padding: 0 8px 36px;
+    }
+    .brand svg {
+      width: 38px;
+      height: 38px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--m);
+    }
+    aside .eyebrow {
+      padding: 0 14px 10px;
+    }
+    aside button {
+      border: 0;
+      justify-content: flex-start;
+      padding: 13px 15px;
+      gap: 13px;
+      color: #565b75;
+      margin: 2px 0;
+      font-size: 15px;
+    }
+    aside button.on {
+      color: var(--a);
+      background: var(--t);
+    }
+    .bottom {
+      margin-top: auto;
+      padding-top: 24px;
+    }
+    .bottom button {
+      width: 100%;
+    }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--m);
+      font-size: 13px;
+      padding: 16px 12px 0;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1bae81;
+    }
+    main {
+      margin-left: 220px;
+      padding: 30px 3.2%;
+      max-width: 1460px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 30px;
+      letter-spacing: -1px;
+      line-height: 1.25;
+    }
+    h2 {
+      font-size: 20px;
+      letter-spacing: -0.45px;
+    }
+    h3 {
+      font-size: 16px;
+    }
+    .muted,
+    small {
+      color: var(--m);
+      font-size: 14px;
+    }
+    small {
+      font-size: 13px;
+    }
+    .row,
+    .between,
+    .top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .between,
+    .top {
+      justify-content: space-between;
+    }
+    .wrap,
+    .top {
+      flex-wrap: wrap;
+    }
+    .top {
+      margin-bottom: 23px;
+    }
+    .top p {
+      margin-top: 5px;
+    }
+    .grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    }
+    .half {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    section {
+      border: 1px solid var(--b);
+      box-shadow: 0 3px 6px #22204003;
+      background: white;
+      border-radius: 18px;
+      padding: 22px;
+      min-width: 0;
+    }
+    header {
+      border-radius: 20px;
+      background: linear-gradient(105deg, #352773, #6e52ce);
+      color: white;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 21px;
+      padding: 26px 30px;
+    }
+    header .eyebrow {
+      color: #d9d4ff;
+    }
+    header h1 {
+      font-size: 34px;
+      margin: 8px 0;
+    }
+    header p {
+      color: #ece7ff;
+      font-size: 14px;
+    }
+    .scene {
+      position: absolute;
+      height: 100%;
+      right: 0;
+      bottom: 0;
+      max-width: 57%;
+    }
+    .hero {
+      isolation: isolate;
+    }
+    .bar {
+      height: 7px;
+      border-radius: 10px;
+      background: #ffffff40;
+      overflow: hidden;
+      margin: 14px 0 6px;
+      width: 39%;
+    }
+    .bar div {
+      height: 100%;
+      background: #75e7ba;
+      border-radius: 10px;
+    }
+    .mt {
+      margin-top: 16px;
+    }
+    .stack > * + * {
+      margin-top: 14px;
+    }
+    .plain {
+      border: 0;
+      padding: 6px;
+      color: var(--a);
+      background: transparent;
+    }
+    .icon {
+      padding: 7px;
+      border: 0;
+      background: transparent;
+      color: var(--m);
+    }
+    .square {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      color: var(--a);
+      background: var(--t);
+      flex: none;
+    }
+    .green {
+      background: #dcf7ed;
+      color: var(--g);
+    }
+    .amber {
+      background: #fff1d6;
+      color: #99520c;
+    }
+    .red {
+      color: #b03543;
+      background: #ffe9ec;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+    .task {
+      border-bottom: 1px solid #eeeff5;
+      padding: 16px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .task:last-child {
+      border: 0;
+    }
+    .check {
+      padding: 0;
+      border: 1.6px solid #babed2;
+      border-radius: 7px;
+      width: 22px;
+      height: 22px;
+      flex: none;
+    }
+    .done .check {
+      background: var(--g);
+      color: white;
+      border-color: var(--g);
+    }
+    .done b {
+      text-decoration: line-through;
+      color: var(--m);
+    }
+    .grow {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .task small {
+      display: block;
+      margin-top: 2px;
+    }
+    .note {
+      padding: 17px;
+      background: #fff5d6;
+      border-radius: 14px;
+      overflow-wrap: anywhere;
+      color: #54402b;
+    }
+    .note p {
+      white-space: pre-wrap;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+    .note.alt {
+      background: #e5f8ef;
+      color: #214f46;
+    }
+    .limit {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .tools button {
+      width: 100%;
+      justify-content: flex-start;
+      border: 0;
+      padding: 9px 0;
+      gap: 14px;
+      font-size: 15px;
+    }
+    .tools button:hover {
+      padding-left: 6px;
+    }
+    .tools button svg:last-child {
+      margin-left: auto;
+    }
+    .empty {
+      padding: 28px 10px;
+      text-align: center;
+      color: var(--m);
+    }
+    .empty h3 {
+      margin: 10px 0 3px;
+      color: #303755;
+    }
+    .empty p {
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .empty .square {
+      width: 55px;
+      height: 55px;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tabs button {
+      background: transparent;
+      border: 0;
+      color: var(--m);
+    }
+    .tabs .on {
+      background: var(--t);
+      color: var(--a);
+    }
+    dialog {
+      border: none;
+      padding: 26px;
+      width: min(530px, 96vw);
+      border-radius: 20px;
+      color: inherit;
+      box-shadow: 0 12px 80px #13143222;
+    }
+    dialog::backdrop {
+      background: #17163861;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    label :is(input, textarea, select),
+    textarea {
+      width: 100%;
+      display: block;
+      margin-top: 6px;
+      font-weight: 400;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+    input[type="checkbox"] {
+      display: inline;
+      width: auto;
+      accent-color: var(--a);
+    }
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 24px;
+      background: #252240;
+      color: white;
+      max-width: 70%;
+      z-index: 15;
+      border-radius: 14px;
+      padding: 15px 22px;
+      box-shadow: 0 8px 28px #17133622;
+      overflow-wrap: anywhere;
+    }
+    #toast:empty {
+      display: none;
+    }
+    .subtle {
+      padding: 16px;
+      background: var(--t);
+      border-radius: 13px;
+    }
+    .result {
+      background: #e3f8f0;
+      color: #106148;
+      padding: 22px;
+      border-radius: 16px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .result h2 {
+      font-size: 26px;
+    }
+    .danger {
+      color: #ad2c42;
+    }
+    .note .icon {
+      color: inherit;
+    }
+    .text {
+      font-family: Consolas, monospace;
+      white-space: pre;
+      overflow: auto;
+    }
+    #preview {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      line-height: 1.8;
+    }
+    .mobile {
+      display: none;
+    }
+    @media (max-width: 1020px) {
+      aside {
+        width: 76px;
+        padding: 20px 10px;
+      }
+      .brand {
+        padding: 0 8px 30px;
+      }
+      aside button {
+        justify-content: center;
+      }
+      aside span,
+      aside .eyebrow,
+      .status {
+        display: none;
+      }
+      main {
+        margin-left: 76px;
+      }
+      .brand svg {
+        width: 40px;
+        flex: none;
+      }
+    }
+    @media (max-width: 780px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .scene {
+        opacity: 0.35;
+      }
+      .bar {
+        width: 75%;
+      }
+      .top h1 {
+        font-size: 25px;
+      }
+      main {
+        padding: 18px;
+      }
+      .between {
+        flex-wrap: wrap;
+      }
+      .hero h1 {
+        font-size: 26px;
+      }
+      section {
+        padding: 16px;
+      }
+      .task {
+        gap: 6px;
+      }
+      .task .pill {
+        display: none;
+      }
+      .mobile {
+        display: block;
+      }
+    }
+    body {
+      background: linear-gradient(120deg, #f0effa, #f8fafc 70%);
+      min-height: 100vh;
+    }
+    main {
+      padding-top: 20px;
+    }
+    aside {
+      padding-top: 24px;
+    }
+    aside button {
+      padding: 10px 13px;
+    }
+    .brand {
+      padding-bottom: 24px;
+    }
+    .toolbar {
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--b);
+    }
+    .launcher {
+      border: 1px solid var(--b);
+      border-radius: 12px;
+      width: min(380px, 46%);
+      justify-content: flex-start;
+      color: var(--m);
+      font-weight: 500;
+      padding: 9px 12px;
+    }
+    kbd {
+      margin-left: auto;
+      font:
+        600 12px "Segoe UI",
+        Arial;
+      background: #f6f6fb;
+      border: 1px solid var(--b);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .soft,
+    .timerButton {
+      background: var(--t);
+      color: var(--a);
+      border-color: transparent;
+    }
+    .timerButton {
+      padding: 9px 14px;
+      border-radius: 24px;
+    }
+    .shortcut {
+      padding: 6px 9px;
+      margin-right: 5px;
+    }
+    header {
+      padding: 20px 26px;
+      box-shadow: 0 8px 24px #34266314;
+    }
+    .hero h1 {
+      font-size: 30px;
+    }
+    .top {
+      margin-bottom: 16px;
+    }
+    section {
+      padding: 19px;
+      box-shadow: 0 4px 14px #25244504;
+    }
+    .task {
+      padding: 12px 0;
+    }
+    .clipbody {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+      margin: 12px 0 18px;
+      overflow: hidden;
+    }
+    .clip button {
+      font-size: 13px;
+      padding: 7px 9px;
+    }
+    #commands {
+      margin: 12px 0;
+      max-height: 48vh;
+      overflow: auto;
+    }
+    #commands button {
+      display: flex;
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      border: 0;
+    }
+    #commands .sel {
+      background: var(--t);
+      color: var(--a);
+    }
+    #commands b,
+    #commands small {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    dialog:has(#commands) {
+      width: min(640px, 94vw);
+    }
+    #commandInput {
+      font-size: 18px;
+      padding: 15px;
+    }
+    #commands .square {
+      background: transparent;
+    }
+    .night {
+      background: #131525;
+      color: #eff0ff;
+      --a: #bcaaff;
+      --b: #37394f;
+      --m: #b8bfd9;
+      --t: #383051;
+      color-scheme: dark;
+    }
+    .night :is(aside, section, dialog) {
+      background: #1e2237;
+      color: #edf0ff;
+    }
+    .night :is(input, select, textarea, button, kbd) {
+      background: #292e46;
+      border-color: var(--b);
+      color: #e3e5f7;
+    }
+    .night button:hover,
+    .night button.on,
+    .night .tabs .on {
+      background: var(--t);
+      color: var(--a);
+    }
+    .night .primary,
+    .night .done .check {
+      background: #7652df;
+      color: white;
+    }
+    .night .task {
+      border-color: var(--b);
+    }
+    .night .empty h3 {
+      color: white;
+    }
+    .night .result {
+      background: #163f3d;
+      color: #9af8d4;
+    }
+    .night .note {
+      background: #493d33;
+      color: #ffebc4;
+    }
+    .night .note.alt {
+      background: #163f3d;
+      color: #b6f1e4;
+    }
+    .night .danger {
+      color: #ffb2bf;
+    }
+    .night .square.green {
+      color: #146147;
+    }
+    @media (max-width: 780px) {
+      .launcher {
+        width: auto;
+      }
+      .launcher span {
+        display: none;
+      }
+      .toolbar {
+        gap: 6px;
+      }
+      .toolbar .row {
+        gap: 4px;
+      }
+      .timerButton {
+        font-size: 12px;
+        padding: 9px;
+      }
+      .hero h1 {
+        font-size: 23px;
+      }
+    }
+    .night aside button:not(.on):not(:hover) {
+      background: transparent;
+    }
+    .night aside button.on {
+      border-left: 3px solid #a692ff;
+    }
+    #shortcutHints {
+      display: flex;
+      gap: 6px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    #shortcutHints button {
+      font-size: 12px;
+      padding: 6px 10px;
+    }
+    .night #commands .sel {
+      background: #493c74;
+      color: #fff;
+    }
+  </style>
+  <link rel="stylesheet" href="theme.css">
+  <script src="assets/pdf-lib.min.js"></script>
+  <script src="assets/fflate.js"></script>
+  <script src="assets/tesseract.min.js"></script>
+  <script src="tools.js"></script>
+  <script src="assets/exceljs.min.js"></script>
+  <script src="studio.js"></script>
+  <script src="assets/qrcode.js"></script>
+  <script src="assets/JsBarcode.all.min.js"></script>
+  <script src="plus.js"></script>
+  <script src="daily.js"></script>
+  <script src="arabic.js"></script>
+  <script src="editions.js"></script>
+  <script src="upgrade.js"></script>
+  <aside id="nav"></aside>
+  <main id="main"></main>
+  <dialog id="modal"></dialog><dialog id="curtain10"></dialog>
+  <div id="toast" role="status"></div>
+  <script>
+    /*native*/
+    /*licenses*/
+    const $ = (id) => document.getElementById(id),
+      esc = (v) =>
+        String(v ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+    const paths = {
+      home: "M3 3H10V10H3Z M14 3H21V10H14Z M3 14H10V21H3Z M14 14H21V21H14Z",
+      tasks: "M9 5H21M9 12H21M9 19H21M2 5L4 7L7 3M2 12L4 14L7 10M2 19L4 21L7 17",
+      table: "M3 4H21V20H3Z M3 10H21 M3 15H21M10 10V20",
+      calc: "M5 2H19Q21 2 21 4V20Q21 22 19 22H5Q3 22 3 20V4Q3 2 5 2Z M7 7H17 M7 12H8M12 12H13M17 12H17.5M7 17H8M12 17H13M17 17H17.5",
+      notes: "M4 3H20V15L14 21H4Z M14 21V15H20M8 8H16M8 12H12",
+      wallet:"M20 7H5a2 2 0 0 1 0-4H18V7M3 5V19A2 2 0 0 0 5 21H21V7H19M21 11H16a3 3 0 0 0 0 6H21M16 14h1",
+      labels:"M3 3H9V9H3ZM15 3H21V9H15ZM3 15H9V21H3ZM15 15H18V18H21V21M15 21V20M21 15H20",
+      meeting:"M3 4H21V17H11L5 21V17H3ZM7 9H17M7 12H13",
+      stamp:"M4 16L16 4L20 8L8 20H4ZM13 7L17 11M12 20H21",
+      shuffle:"M3 5H6C12 5 12 19 18 19H21L18 16M21 19L18 22M3 19H6L9 16M15 7L18 5H21L18 2M21 5L18 8",
+      planner:"M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7M8 14H9M14 14H15",
+      stats:"M4 20V14M10 20V9M16 20V5M22 20V2",
+      writer:"M4 17L16 5L20 9L8 21H4ZM5 2V10M1 6H9M15 17H23M19 13V21",
+      mail:"M2 5H22V19H2ZM2 5L12 13L22 5",
+      audit:"M3 3H18V10M3 3V20H10M3 9H16M9 9V19M20 16A4 4 0 1 1 12 16A4 4 0 1 1 20 16M19 19L22 22",
+      scanner:"M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15M2 12H22M8 8H16M8 16H16",
+      images:"M3 3H21V21H3ZM3 18L10 11L15 16L18 13L21 16M15 7H16",
+      docs:'M5 2H14L20 8V22H5ZM14 2V8H20M8 12H16M8 16H14',
+      capture:'M3 9V4H8M16 4H21V9M21 15V20H16M8 20H3V15M8 9H16M12 9V16',
+      fileDesk:'M2 5H10L12 8H22V20H2ZM2 10H22',
+      mini:'M3 4H21V20H3ZM11 11H18V17H11Z',
+      tray:'M3 16V21H21V16M12 3V16M7 11L12 16L17 11',
+      cloud:'M6 18A5 5 0 0 1 6 8A6 6 0 0 1 18 9A4.5 4.5 0 0 1 18 18Z',
+      report: "M3 3V21H22 M8 16V11M13 16V5M18 16V8",
+      settings: "M3 6H9M13 6H21M3 17H14M18 17H21M9 3H13V9H9ZM14 14H18V20H14Z",
+      clipsPage: "M9 4H5V22H19V4H15M9 2H15V6H9Z M9 11H15M9 16H14",
+      snippets: "M3 5H21V19H3Z M7 10H8M12 10H13M16 10H17M8 14H16",
+      searchIcon: "M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21",
+      moon: "M21 15A10 10 0 0 1 9 3A9.5 9.5 0 1 0 21 15Z",
+      plus: "M12 4V20M4 12H20",
+      x: "M5 5L19 19M19 5L5 19",
+      next: "M9 5L16 12L9 19",
+      check: "M4 12L10 18L20 6",
+      edit: "M4 16L17 3L21 7L8 20L3 21Z M14 6L18 10",
+      copy: "M8 8H21V21H8Z M4 16H3V3H16V4",
+      download: "M12 3V16M6 10L12 16L18 10M3 16V21H21V16",
+      pin: "M8 3H16L15 10L19 15H5L9 10ZM12 15V22",
+      clock: "M12 3A9 9 0 1 1 11.99 3M12 7V12L16 14",
+    };
+    const ic = (k) =>
+      '<svg class=i viewBox="0 0 24 24" fill=none stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=1.8 aria-hidden=true><path d="' +
+      paths[k] +
+      '"/></svg>';
+    const logo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="violet" x2=".8" y2="1"><stop stop-color="#8659ff"/><stop offset="1" stop-color="#4324b1"/></linearGradient></defs>
+<rect width="64" height="64" rx="17" fill="url(#violet)"/>
+<path d="M14 18H50V36Q50 45 32 52Q14 45 14 36Z" fill="#311d83" stroke="white" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M23 31L30 38L46 22" stroke="#68f1bf" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>`;
+    const pages = {
+      home: "Overview",
+      tasks: "My tasks",
+      table: "Excel toolkit",
+      calc: "Calculator",
+      notes: "Quick notes",
+      clipsPage: "Clipboard",
+      snippets: "Text expander",
+      report: "Daily report",
+      docs:"PDF toolbox",capture:"Screenshot OCR",fileDesk:"Batch File Renamer",planner:"Calendar",stats:"Productivity",writer:"Writing assistant",mail:"Email templates",audit:"Workbook review",images:"Image toolbox",scanner:"Document scanner",wallet:"Wallet",meeting:"Meeting assistant",stamp:"PDF editor",labels:"QR & barcode",settings: "Settings",
+    };
+    const btn = (name, action, style = "", icon = "") =>
+      `<button type=button class="${style}" onclick="${action}">${icon ? ic(icon) : ""}${name}</button>`;
+    const icon = (name, k, act) =>
+      `<button type=button class=icon aria-label="${name}" title="${name}" onclick="${act}">${ic(k)}</button>`;
+    const pad = (n) => String(n).padStart(2, "0"),
+      day = (d = new Date()) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()),
+      date = (d) => new Date(d + "T12:00:00"),
+      nice = (d) =>
+        date(d).toLocaleDateString(locale(), {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        }),
+      time = (d) => pad(d.getHours()) + ":" + pad(d.getMinutes()),
+      mins = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3)),
+      duration = (m) => Math.floor(m / 60) + "h " + pad(m % 60) + "m";
+    const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2);
+    let db = JSON.parse(window.bridgeKey ? window.initial : localStorage.getItem("workmate01")) || {
+      name: "",
+      start: "07:00",
+      end: "16:00",
+      tasks: [],
+      notes: [],
+      logs: {},
+    };
+    let page = "home",
+      filter = "Today",
+      search = "",
+      reportDay = day(),
+      timer,
+      stamp = day(),
+      alerted = new Set();
+    function toast(s, delay = 3300) {
+      clearTimeout(timer);
+      $("toast").textContent = s;
+      timer = setTimeout(() => ($("toast").textContent = ""), delay);
+    }
+    async function persist() {
+      try {
+        const s = JSON.stringify(db);
+        if (window.bridgeKey) {
+          let e = await window.writeWorkspace(bridgeKey, "state", s);
+          if (e) throw Error(e);
+        } else localStorage.setItem("workmate01", s);return true;
+      } catch (e) {
+        toast("Save failed. Export a backup from Settings.", 15000);
+      }
+    }
+    async function download(kind,s){
+      if(window.PocketFiles)return saveMobile9('PocketDesk-'+kind+'.'+({Table:'csv',Backup:'json',Report:'txt'})[kind],new Blob([s],{type:kind==='Backup'?'application/json':kind==='Table'?'text/csv':'text/plain'}))
+      if (window.bridgeKey) {
+        try {
+          let path = await window.writeWorkspace(bridgeKey, kind, s);
+          toast(path.includes("\\") ? "Saved to " + path : path, 8500);
+        } catch {
+          toast("Export failed");
+        }
+        return;
+      }
+      let a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([s]));
+      a.download = "PocketDesk-" + kind + "." + { Table: "csv", Report: "txt", Backup: "json" }[kind];
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    }
+    async function copy(s) {
+      if (!s) return toast("Nothing to copy yet");
+      try {
+        await navigator.clipboard.writeText(s);
+      } catch {
+        let t = document.createElement("textarea");
+        document.body.append(t);
+        t.value = s;
+        t.select();
+        let ok = document.execCommand("copy");
+        t.remove();
+        if (!ok) return toast("Select the text and press Ctrl+C");
+      }
+      remember(s);
+      toast("Copied to clipboard");
+    }
+    function pageHeading(title, desc, more = "") {
+      return `<div class=top><div><h1>${esc(title)}</h1><p class=muted>${esc(desc)}</p></div>${more}</div>`;
+    }
+    function pop(title, body) { if(locked10)return;
+      $("modal").innerHTML =
+        "<div class=between><h2>" +
+        title +
+        "</h2>" +
+        icon("Close", "x", "$('modal').close()") +
+        "</div>" +
+        body;
+      $("modal").showModal();
+    }
+    const field = (label, id, v = "", type = "text", attr = "") =>
+      `<label>${label}<input id="${id}" type="${type}" value="${esc(v)}" ${attr}></label>`;
+    const select = (label, id, opts, v) =>
+      `<label>${label}<select id="${id}">${opts.map((x) => '<option value="'+esc(x)+'" '  + (x === v ? "selected" : "") + ">" + x + "</option>").join("")}</select></label>`;
+    function go(k) {if(locked10)return;if(k!=='capture')receiptMode=false;
+      page = k;
+      search = "";
+      render();
+      window.scrollTo(0, 0);
+    }
+    function render() {
+      document.documentElement.dir=ar()?'rtl':'ltr'
+      document.documentElement.lang=ar()?'ar':'en'
+      let scroll=$('nav').scrollTop
+      const link = (k) =>
+        btn("<span>" + pages[k] + "</span>", "go('" + k + "')", k === page ? "on" : "", k).replace(
+          "type=button",
+          'title="' + pages[k] + '" aria-label="' + pages[k] + '" type=button',
+        );
+      $("nav").innerHTML =
+        "<div class=brand>" +
+        logo +
+        "<span>Pocket Desk ITools</span></div><div class=eyebrow>Workspace</div>" +
+        ['home','tasks','planner','wallet','stats','report','notes','meeting'].map(link).join('')+
+        '<div class=eyebrow>Office</div>'+['writer','mail','snippets','clipsPage','table','audit','calc'].map(link).join('')+
+        '<div class=eyebrow>Documents</div>'+['docs','stamp','labels','capture','scanner','images','fileDesk'].map(link).join('')+
+        "<div class=bottom>" +
+        link("settings") +
+        "<div class=status><div class=dot></div><span id=appBadge8>"+badge8()+"</span></div></div>";
+      document.body.classList.toggle("night", !!db.dark);
+      $("main").innerHTML =
+        toolbar() + { home, tasks, notes, table, calc, report, settings, clipsPage, snippets,docs,capture,fileDesk,planner,stats,writer,mail,audit,images,scanner,wallet,meeting,stamp:stampPage,labels }[page]()+dock9();
+      tint()
+      if(page==='labels')previewLabel()
+      if(page==='settings')loadRecovery()
+      if(page==='stamp')initSignature()
+      focusTick();
+      $('nav').scrollTop=scroll
+      let active=$('nav').querySelector('.on');if(active&&page!=='settings'){let r=active.getBoundingClientRect();if(r.bottom>innerHeight-100||r.top<0)$('nav').scrollTop=active.offsetTop-innerHeight*0.45}
+      if(page==='writer')initWriter()
+      if(page==='capture')drawArea7()
+      if(page==='mail')fillMail()
+      if(page==='audit')drawAudit()
+      if(page==='images'||page==='scanner')initPhoto()
+      if(page==="fileDesk")drawPlan();if (page === "home") clock();
+      if (page === "table") processTable();
+      if (page === "calc") compute();
+    }
+    function scene() {
+      let pines = "";
+      for (let j = 0; j < 38; j++) {
+        let x = j * 14 + 3,
+          h = 16 + Math.round((40 * (1 + Math.sin(j * 8))) / 2) + Math.max(0, x - 398) * 0.49,
+          y = 196 - (x - 280) * 0.17;
+        pines +=
+          '<path fill="#252054" transform="translate(' +
+          x +
+          " " +
+          y +
+          ") scale(" +
+          h / 80 +
+          ')" d="M0 -80L-12 -46L-6 -49L-18 -24L-10 -27L-24 5L24 5L10 -27L18 -24L6 -49L12 -46Z"/>';
+      }
+      return `<svg class=scene viewBox="0 0 510 190" preserveAspectRatio="xMaxYMax slice"><defs><linearGradient id=fade><stop stop-color="transparent"/><stop offset="1" stop-color="transparent" stop-opacity="0"/></linearGradient></defs>
+ <circle cx="337" cy="77" r="64" fill="#ffd8be" opacity=".12"/><circle cx="337" cy="77" r="42" fill="#ffda9c"/>
+ <path d="M55 136L205 43L257 81L273 65L329 109L405 48L430 67L510 5V190H55Z" fill="#aa8dee"/>
+ <path d="M159 72L205 43L249 75L216 64L208 71L196 58Z M378 70L405 48L430 67L405 59L400 65Z" fill="#ebe2ff"/>
+ <path d="M45 110L134 70L300 141L376 104L466 61L510 85V198H0Z" fill="#7861d4"/>
+ <path d="M0 97L110 84L176 116L259 139L340 132L510 93V190H0Z" fill="#493886"/>
+ <path d="M165 134H426L357 148L400 155L295 190H107L284 159L232 153L302 145Z" fill="#ae94ef"/>
+ <path d="M280 139h67m-53 7h26m-28 8h46" stroke="#ffdbad" stroke-width="2"/>
+ <path d="M0 110L175 153L292 179L510 126V190H0Z" fill="#2e265f"/>${pines}
+ <path d="M0 143L230 190H0Z M260 190L510 145V190Z" fill="#252054"/>
+ <path d="M254 32q8 -2 11 5q3 -7 12 -6M232 43q6 0 9 4q2 -5 8 -5" stroke="#352668" fill="none" stroke-width="2"/>
+ <rect width="185" height="190" fill="url(#fade)"/></svg>`;
+    }
+    const priorities = ["High", "Normal", "Low"],
+      repeats = ["Once", "Daily", "Weekdays", "Weekly"];
+    function matches(t, d) {
+      return (
+        d >= t.date &&
+        (t.repeat === "Once"
+          ? t.date === d
+          : t.repeat === "Weekly"
+            ? date(t.date).getDay() === date(d).getDay()
+            : t.repeat === "Daily" || ![0, 6].includes(date(d).getDay()))
+      );
+    }
+    function occurrence(t, d) {
+      return { t, d, done: t.done.includes(d) };
+    }
+    function todayList() {
+      return db.tasks
+        .filter((t) => matches(t, day()))
+        .map((t) => occurrence(t, day()))
+        .sort(
+          (a, b) =>
+            a.done - b.done ||
+            priorities.indexOf(a.t.priority) - priorities.indexOf(b.t.priority) ||
+            (a.t.time || "zz").localeCompare(b.t.time || "zz"),
+        );
+    }
+    function overdue() {
+      return db.tasks.filter((t) => t.repeat === "Once" && t.date < day() && !t.done.includes(t.date));
+    }
+    function empty(k, title, text, action = "") {
+      return `<div class=empty><span class=square>${ic(k)}</span><h3>${title}</h3><p>${text}</p>${action}</div>`;
+    }
+    const addTask = () => btn("Add task", "editTask()", "primary", "plus");
+    function taskRow({ t, d, done }) {
+      return `<div class="task ${done ? "done" : ""}"><button class=check aria-label="${done ? "Reopen" : "Complete"} task" onclick="toggle('${t.id}','${d}')">${done ? ic("check") : ""}</button><div class=grow><b>${esc(t.title)}</b><small>${d === day() ? "Today" : d} · ${t.time || "Any time"}${t.repeat === "Once" ? "" : " · " + t.repeat}</small></div><span class="pill ${done ? "green" : t.priority === "High" ? "red" : t.priority === "Normal" ? "amber" : "green"}">${done ? "Done" : t.priority}</span>${icon("Edit task", "edit", "editTask('" + t.id + "')")}</div>`;
+    }
+    function toggle(id, d) {
+      let t = db.tasks.find((t) => t.id === id),
+        done = t.done.includes(d);
+      t.done = done ? t.done.filter((x) => x !== d) : [...t.done, d];
+      if (done) delete t.completed[d];
+      else t.completed[d] = day();
+      persist();
+      render();
+      toast(done ? "Task reopened" : "Completed · Added to today’s report");
+    }
+    function shortcut(k) {
+      if (k === "table") mode = 0;
+      if (k === "calc") math = 0;
+      reportDay = day();
+      go(k);
+    }
+    function tabs(opts, idx, fn) {
+      return (
+        "<div class=tabs>" +
+        opts.map((x, i) => btn(x, fn + "(" + i + ")", i === idx ? "on" : "")).join("") +
+        "</div>"
+      );
+    }
+    const filters = ["Today", "Upcoming", "Overdue", "Completed", "All tasks"];
+    function choose(i) {
+      filter = filters[i];
+      render();
+    }
+    function tasks() {
+      return (
+        pageHeading("My tasks", "Due-time reminders appear here while Pocket Desk ITools is open.", addTask()) +
+        `<section><div class="between wrap">${tabs(filters, filters.indexOf(filter), "choose")}<input type=search aria-label="Find task" placeholder="Find a task" value="${esc(search)}" oninput="search=this.value;$('rows').innerHTML=taskRows()"></div><div id=rows>${taskRows()}</div></section>`
+      );
+    }
+    function taskRows() {
+      let list = todayList();
+      if (filter === "All tasks")
+        list = db.tasks.map((t) => occurrence(t, t.repeat === "Once" ? t.date : nextDate(t, 0)));
+      if (filter === "Overdue") list = overdue().map((t) => occurrence(t, t.date));
+      if (filter === "Upcoming")
+        list = db.tasks
+          .filter((t) => t.repeat !== "Once" || (t.date > day() && !t.done.includes(t.date)))
+          .map((t) => occurrence(t, nextDate(t, 1)))
+          .sort((a, b) => a.d.localeCompare(b.d));
+      if (filter === "Completed")
+        list = db.tasks
+          .flatMap((t) => t.done.map((d) => occurrence(t, d)))
+          .sort((a, b) => b.d.localeCompare(a.d));
+      return (
+        list
+          .filter((x) => x.t.title.toLowerCase().includes(search.toLowerCase()))
+          .map(taskRow)
+          .join("") || empty("tasks", "No matching tasks", "Choose another view or add a task.")
+      );
+    }
+    function nextDate(t, n) {
+      let d = date(day());
+      d.setDate(d.getDate() + n);
+      if (day(d) < t.date) d = date(t.date);
+      for (let i = 0; i < 8 && !matches(t, day(d)); i++) d.setDate(d.getDate() + 1);
+      return day(d);
+    }
+    function removeItem(key, id) {
+      if (confirm("Delete this entry and its history?")) {
+        db[key] = db[key].filter((x) => x.id !== id);
+        commit();
+      }
+    }
+    function commit() {
+      $("modal").close();
+      persist();
+      render();
+    }
+    function actions(key, id) {
+      return (
+        "<div class=between>" +
+        (id ? btn("Delete", "removeItem('" + key + "','" + id + "')", "plain danger") : "<span></span>") +
+        "<button class=primary>Save " +
+        (key === "tasks" ? "task" : "note") +
+        "</button></div>"
+      );
+    }
+    function editTask(id) {
+      let t = db.tasks.find((t) => t.id === id) || { date: day(), priority: "Normal" };
+      pop(
+        id ? "Edit task" : "New task",
+        `<form class="stack mt" id=entry>${field("Task", "title", t.title, "text", 'required maxlength=150 autofocus placeholder="e.g. Verify outgoing deliveries"')}<div class="grid half">${field("First due date", "due", t.date, "date", "required max=9999-12-31")}${field("Reminder time", "at", t.time, "time")}</div><div class="grid half">${select("Priority", "priority", priorities, t.priority)}${select("Repeat", "repeat", repeats, t.repeat)}</div><small>Repeating tasks reset on each scheduled day.</small>${actions("tasks", id)}</form>`,
+      );
+      $("entry").onsubmit = (e) => {
+        e.preventDefault();
+        if (!$("title").value.trim()) return;
+        let obj = {
+          id: id || uid(),
+          title: $("title").value.trim(),
+          sample: !!t.sample,
+          date: $("due").value,
+          time: $("at").value,
+          priority: $("priority").value,
+          repeat: $("repeat").value,
+          done: t.done || [],
+          completed: t.completed || {},
+        };
+        if (obj.repeat === "Weekdays") {
+          let d = date(obj.date);
+          while ([0, 6].includes(d.getDay())) d.setDate(d.getDate() + 1);
+          obj.date = day(d);
+        }
+        if (id) Object.assign(t, obj);
+        else db.tasks.unshift(obj);
+        filter = matches(obj, day()) ? "Today" : "All tasks";
+        search = "";
+        commit();
+        toast("Task saved");
+      };
+    }
+    setInterval(() => {
+      let n = new Date(),
+        d = day(n);
+      if (d !== stamp) {
+        stamp = d;
+        alerted.clear();
+        if (page === "home" || page === "tasks") render();
+      }
+      if (page === "home") clock();
+      let due = todayList().filter(
+        ({ t, done }) => !t.sample && !done && t.time && t.time <= time(n) && !alerted.has(t.id + t.time),
+      );
+      if (due.length) {
+        due.forEach(({ t }) => alerted.add(t.id + t.time));
+        notifyDesk('Pocket Desk ITools',due.map(x=>x.t.title).join(' • '));
+        toast("Due now · " + due.map((x) => x.t.title).join(" • "), 15000);
+      }
+    }, 10000);
+    function sortedNotes() {
+      return [...db.notes].sort((a, b) => Number(b.pin) - Number(a.pin));
+    }
+    function noteCard(n, i) {
+      return `<div class="note ${i % 2 ? "alt" : ""}"><div class=between><b>${n.pin ? "★ " : ""}${esc(n.title)}</b><div class=row>${icon('Float sticky note','mini',"desktop('sticky','"+n.id+"')")}${icon("Copy text", "copy", "copyNote('" + n.id + "')")}${icon("Edit note", "edit", "editNote('" + n.id + "')")}</div></div><p class=limit dir=auto>${esc(n.body)}</p></div>`;
+    }
+    function copyNote(id) {
+      copy(db.notes.find((n) => n.id === id).body);
+    }
+    function cards() {
+      return (
+        sortedNotes()
+          .filter((n) => (n.title + " " + n.body).toLowerCase().includes(search.toLowerCase()))
+          .map(noteCard)
+          .join("") ||
+        empty("notes", "No notes here", "Save a reusable email, a checklist or a quick thought.")
+      );
+    }
+    function notes() {
+      return (
+        pageHeading(
+          "Quick notes",
+          "Pin a favorite to your overview. Copy its text in one click.",
+          btn("New note", "editNote()", "primary", "plus"),
+        ) +
+        `<input type=search placeholder="Search titles and text" aria-label="Search notes" value="${esc(search)}" oninput="search=this.value;$('cards').innerHTML=cards()"><div id=cards class="grid half mt">${cards()}</div>`
+      );
+    }
+    function editNote(id) {
+      let n = db.notes.find((n) => n.id === id) || {};
+      pop(
+        id ? "Edit note" : "New note",
+        `<form id=entry class="stack mt">${field("Title", "title", n.title, "text", "autofocus required maxlength=90")}<label>Text<textarea id=bodyText rows=6 dir=auto required maxlength=12000>${esc(n.body)}</textarea></label><label><input type=checkbox id=pin ${n.pin ? "checked" : ""}> Pin to overview</label>${actions("notes", id)}</form>`,
+      );
+      $("entry").onsubmit = (e) => {
+        e.preventDefault();
+        if (!$("title").value.trim()) return;
+        if ($("pin").checked) db.notes.forEach((n) => (n.pin = false));
+        db.notes = [
+          {
+            id: id || uid(),
+            title: $("title").value.trim(),
+            body: $("bodyText").value,
+            sample: !!n.sample,
+            pin: $("pin").checked,
+          },
+          ...db.notes.filter((n) => n.id !== id),
+        ];
+        search = "";
+        commit();
+      };
+    }
+    // Excel-compatible tab-separated data
+    let mode = 0,
+      output = "",
+      sheet = {
+        a: "",
+        b: "",
+        format: "Keep case",
+        dedup: true,
+        prefix: "SP-",
+        start: "1",
+        count: "15",
+        width: "4",
+      };
+    const modes = ["Clean data", "Compare lists", "Generate codes"];
+    function setMode(i) {
+      mode = i;
+      render();
+    }
+    function sample() {
+      sheet.a =
+        mode === 0
+          ? "  Bearing    6205\t12\nbearing 6205\t12\n  Oil FILTER\t 4\nHDMI    cable\t8\nOil filter\t4"
+          : "SP-001\nSP-002\nSP-004";
+      sheet.b = "SP-002\nSP-003\nSP-004";
+      render();
+    }
+    function table() {
+      let input = (k, l) =>
+        `<label>${l}<textarea class=text id="${k}" placeholder="Paste cells from Excel here" rows=${mode ? 5 : 10}>${esc(sheet[k])}</textarea></label>`;
+      return (
+        pageHeading(
+          "Excel toolkit",
+          "Paste spreadsheet cells, review the result and copy it back to Excel.",
+          mode < 2 ? btn("Try sample", "sample()") : "",
+        ) +
+        btn("Workbook review","go('audit')","plain","audit")+tabs(modes, mode, "setMode") +
+        `<div class="grid half"><section id=inputs class=stack oninput="processTable()">${mode === 0 ? input("a", "Source data") + select("Text format", "format", ["Keep case", "UPPERCASE", "lowercase", "Title Case"], sheet.format) + `<label><input type=checkbox id=dedup ${sheet.dedup ? "checked" : ""}> Remove duplicate rows · Ignore case</label><small>Trims extra spaces and removes blank rows. All columns must match for a duplicate.</small>` : mode === 1 ? input("a", "List A · One item per line") + input("b", "List B · One item per line") + "<small>Compares unique lines, ignoring case and extra spaces.</small>" : field("Prefix", "prefix", sheet.prefix) + field("Starting number", "start", sheet.start, "number", "min=0") + field("How many codes?", "count", sheet.count, "number", "min=1 max=10000") + field("Minimum digits", "width", sheet.width, "number", "min=1 max=14")}</section>
+ <section class=stack><h2>Result</h2><div class=result id=summary></div><textarea readonly class=text id=out rows=10 aria-label="Result"></textarea><div class="row wrap">${btn("Copy for Excel", "copy(safeSheet())", "primary", "copy")}${btn("Export CSV", "csv()", "", "download")}</div><small>Formula-like text is prefixed with an apostrophe on export and copy.</small></section></div>`
+      );
+    }
+    function clean(s) {
+      return s.trim().replace(/\s+/g, " ");
+    }
+    function processTable() {
+      document
+        .querySelectorAll("#inputs input,#inputs textarea,#inputs select")
+        .forEach((x) => (sheet[x.id] = x.type === "checkbox" ? x.checked : x.value));
+      let info = "",
+        a = sheet.a.split(/\r?\n/).filter((x) => x.trim());
+      if (!mode) {
+        let seen = new Set(),
+          result = [];
+        for (let line of a) {
+          let row = line.split("\t").map(clean).join("\t"),
+            key = row.toLowerCase();
+          if (sheet.dedup && seen.has(key)) continue;
+          seen.add(key);
+          result.push(
+            sheet.format === "UPPERCASE"
+              ? row.toUpperCase()
+              : sheet.format === "lowercase"
+                ? key
+                : sheet.format === "Title Case"
+                  ? key.replace(/(^|\s)\p{L}/gu, (x) => x.toUpperCase())
+                  : row,
+          );
+        }
+        output = result.join("\n");
+        info = result.length + " rows · " + (a.length - result.length) + " duplicates removed";
+      } else if (mode === 1) {
+        const unique = (lines) =>
+          new Map(
+            lines
+              .map(clean)
+              .filter(Boolean)
+              .map((s) => [s.toLowerCase(), s]),
+          );
+        let A = unique(a),
+          B = unique(sheet.b.split("\n")),
+          cols = [[], [], []];
+        A.forEach((v, k) => cols[B.has(k) ? 2 : 0].push(v));
+        B.forEach((v, k) => {
+          if (!A.has(k)) cols[1].push(v);
+        });
+        info = cols.map((c, i) => c.length + [" only in A", " only in B", " shared"][i]).join(" · ");
+        output =
+          "Only A\tOnly B\tShared" +
+          Array.from(
+            { length: Math.max(...cols.map((c) => c.length)) },
+            (_, i) => "\n" + cols.map((c) => c[i] || "").join("\t"),
+          ).join("");
+      } else {
+        let { start, count, width, prefix } = sheet;
+        let ok =
+          [start, count, width].every((x) => /^\d+$/.test(x)) &&
+          +count > 0 &&
+          +count <= 10000 &&
+          +width > 0 &&
+          +width <= 14 &&
+          Number.isSafeInteger(+start + +count);
+        output = ok
+          ? Array.from({ length: +count }, (_, i) => prefix + String(+start + i).padStart(+width, "0")).join(
+              "\n",
+            )
+          : "";
+        info = ok ? count + " codes created" : "Use whole numbers, 1–10,000 codes and 1–14 digits.";
+      }
+      $("out").value = output;
+      $("summary").textContent = info;
+    }
+    function safeSheet() {
+      return output
+        .split("\n")
+        .map((r) =>
+          r
+            .split("\t")
+            .map((v) => (/^\s*[=+@-]/.test(v) && !/^[-+]?\d+(\.\d+)?$/.test(v) ? "'" + v : v))
+            .join("\t"),
+        )
+        .join("\n");
+    }
+    function csv() {
+      if (output)
+        download(
+          "Table",
+          "\uFEFF" +
+            safeSheet()
+              .split("\n")
+              .map((r) =>
+                r
+                  .split("\t")
+                  .map((v) => '"' + v.replaceAll('"', '""') + '"')
+                  .join(","),
+              )
+              .join("\r\n"),
+        );
+      else toast("No data to export");
+    }
+    let math = 0;
+    const mathModes = ["Work hours", "Quantity & weight", "Unit converter", "Unit cost", "Percentage"];
+    const groups = {
+      Weight: { kg: 1, g: 0.001, tonne: 1000, lb: 0.45359237 },
+      Length: { m: 1, cm: 0.01, mm: 0.001, km: 1000, ft: 0.3048, in: 0.0254 },
+      Volume: { L: 1, mL: 0.001, "US gal": 3.785411784 },
+    };
+    function setMath(i) {
+      math = i;
+      render();
+    }
+    function calc() {
+      let number = (l, id, v) => field(l, id, v, "number", "step=any");
+      return (
+        pageHeading("Calculator", "Quick answers for shift planning, warehouse quantities and costs.") +
+        tabs(mathModes, math, "setMath") +
+        `<div class="grid half"><section class=stack oninput="compute(event)"><h2>${mathModes[math]}</h2>${
+          [
+            field("Start", "v1", db.start, "time") +
+              field("Finish", "v2", db.end, "time") +
+              number("Unpaid break (minutes)", "v3", 0) +
+              number("Regular paid hours", "v4", ((mins(db.end) - mins(db.start)+1440)%1440) / 60),
+            number("Known quantity (pieces)", "v1", 6) +
+              number("Total weight (kg)", "v2", 9.6) +
+              number("Target quantity (pieces)", "v3", 24),
+            number("Amount", "v1", 3500) +
+              select("Measurement", "group", Object.keys(groups), "Weight") +
+              "<div id=units class=stack></div>",
+            number("Total cost", "v1", 650) +
+              number("Quantity", "v2", 25) +
+              number("Required quantity", "v3", 4),
+            number("Original value", "v1", 120) + number("New value", "v2", 150),
+          ][math]
+        }</section><section class=stack><h2>Result</h2><div class=result id=answer></div>${btn("Copy result", "copy($('answer').innerText)", "", "copy")}<p class=muted>${["An earlier finish time means the next day. Overtime is time above your regular paid hours.", "Assumes equal weight per item.", "Conversions use standard unit ratios.", "Uses the same currency as the total cost.", "Change is measured from the original value."][math]}</p></section></div>`
+      );
+    }
+    function compute(evt) {
+      const fmt = (x) => Number(x.toFixed(6)).toLocaleString("en-US", { maximumFractionDigits: 6 });
+      let a = $("v1").value,
+        b = $("v2")?.value,
+        c = +$("v3")?.value,
+        d = +$("v4")?.value,
+        h = "",
+        desc = "";
+      if (math === 2 && (!evt || evt.target.id === "group")) {
+        let keys = Object.keys(groups[$("group").value]);
+        $("units").innerHTML = select("From", "from", keys, keys[1]) + select("To", "to", keys, keys[0]);
+      }
+      if ([...document.querySelectorAll("section input")].every((x) => x.value !== "")) {
+        if (!math) {
+          let net = mins(b) - mins(a);
+          if (net < 0) net += 1440;
+          net -= c;
+          if (net >= 0 && Number.isInteger(c) && c >= 0 && d >= 0 && d <= 24) {
+            h = duration(net) + " worked";
+            desc =
+              "Overtime · " +
+              duration(Math.max(0, net - Math.round(d * 60))) +
+              "\nDecimal hours · " +
+              fmt(net / 60);
+          }
+        } else if (math === 1 && +a > 0 && +b >= 0 && c >= 0) {
+          h = fmt((b / a) * c) + " kg";
+          desc = fmt(b / a) + " kg per item × " + fmt(c) + " items";
+        } else if (math === 2 && +a >= 0) {
+          let g = groups[$("group").value];
+          h = fmt((a * g[$("from").value]) / g[$("to").value]) + " " + $("to").value;
+          desc = a + " " + $("from").value;
+        } else if (math === 3 && +b > 0 && +a >= 0 && c >= 0) {
+          h = fmt((a / b) * c) + " total";
+          desc = fmt(a / b) + " per unit × " + fmt(c);
+        } else if (math === 4 && +a > 0) {
+          h = fmt(((b - a) * 100) / a) + "% change";
+          desc = "Difference · " + fmt(b - a);
+        }
+      }
+      $("answer").innerHTML = h
+        ? "<h2>" + esc(h) + "</h2>" + esc(desc)
+        : "Check your values. Use a positive divisor and valid times.";
+    }
+    function reportText() {
+      let d = reportDay,
+        done = db.tasks.flatMap((t) => t.done.filter((x) => t.completed[x] === d).map(() => t.title)),
+        pending = db.tasks
+          .filter((t) => matches(t, d) && (!t.done.includes(d) || t.completed[d] > d))
+          .map((t) => t.title);
+      let bullets = (a) => (a.length ? a.map((s) => "• " + s).join("\n") : "None recorded");
+      return [
+        tr("Daily activity report","تقرير النشاط اليومي"),
+        db.name + "  /  " + nice(d),
+        "",
+        tr("Completed (","المهام المنجزة (") + done.length + ")",
+        bullets(done),
+        "",
+        tr("Pending for this date (","المهام المعلقة لهذا اليوم (") + pending.length + ")",
+        bullets(pending),
+        "",
+        tr("Notes and follow-up","ملاحظات ومتابعة"),
+        db.logs[d] || tr("None recorded","لا يوجد"),
+      ].join("\n");
+    }
+    function report() {
+      return (
+        pageHeading(
+          "Daily report",
+          "Completed work is grouped by the day you checked it off.",
+          field(
+            "Report date",
+            "when",
+            reportDay,
+            "date",
+            'onchange="if(this.value){reportDay=this.value;render()}"',
+          ),
+        ) +
+        `<div class=grid><section><div class=between><h2>Activity summary</h2>${btn("Copy report", "copy(reportText())", "plain", "copy")}</div><div class=line></div><div class=mt id=preview>${esc(reportText())}</div></section><section class=stack><h2>Notes and follow-up</h2><textarea rows=6 placeholder="Add a blocker, a stock discrepancy or a follow-up…" oninput="db.logs[reportDay]=this.value;persist();$('preview').textContent=reportText()">${esc(db.logs[reportDay])}</textarea><small>Notes save automatically. Pending items include tasks scheduled for this date.</small><div>${btn("Export text report", "download('Report',reportText())", "primary", "download")}</div></section></div>`
+      );
+    }
+    function settings() {
+      return (
+        pageHeading("Settings", "Customize your workspace and keep a backup of your data.") + '<div id=vaultMount>'+showDrive10()+'</div><div id=editionMount>'+status8()+'</div>'+ recoveryPanel()+'<div id=cloudMount>'+cloudCard()+'</div>'+
+        `<div class="grid half"><section><form class=stack onsubmit="savePrefs(event)"><h2>Personal preferences</h2>${field("Display name", "person", db.name, "text", "maxlength=45 required")}${scheduleFields()}<button class=primary>Save preferences</button></form></section>
+ <section class=stack><h2>Local data</h2><p class=muted>Tasks, notes, pinned clips, shortcuts and reports stay on this device. Backups include pinned text. Calculator and spreadsheet inputs are temporary.</p>${btn("Export backup", "download('Backup',JSON.stringify(db))", "", "download")}<label>Restore a Pocket Desk ITools backup<input type=file accept=".json" onchange="restore(this.files[0])"></label><p class=muted>${window.bridgeKey ? "Exports go to the Pocket Desk ITools Exports folder in your Windows user folder." : "Browser data stays in this browser profile. The Windows app has separate storage."}</p><div class=subtle><h3>Try a sample workday</h3><p class=muted>Add fictional tasks and notes to explore your workspace.</p><div class=mt>${btn(db.tasks.some((t) => t.sample) || db.notes.some((n) => n.sample) ? "Remove samples" : "Add samples", "demo()")}</div></div>${window.notices ? btn("Third-party notices", "showNotices()", "plain") : ""}</section></div>`
+      );
+    }
+    function showNotices() {
+      pop(
+        "Third-party notices",
+        "<pre style='white-space:pre-wrap;overflow-wrap:anywhere'>" + esc(window.notices) + "</pre>",
+      );
+    }
+    function demo() {
+      if (db.tasks.some((t) => t.sample) || db.notes.some((n) => n.sample)) {
+        db.tasks = db.tasks.filter((t) => !t.sample);
+        db.notes = db.notes.filter((n) => !n.sample);
+      } else {
+        let d = day();
+        [
+          "Verify outgoing deliveries",
+          "Reconcile stock count",
+          "Check printer supplies",
+          "Send the daily report",
+          "Back up inventory records",
+        ].forEach((title, i) => {
+          let at = ["08:30", "10:00", "11:30", "15:00", "15:45"][i];
+
+          db.tasks.push({
+            id: d.replaceAll("-", "") + "s" + i,
+            title,
+            date: d,
+            time: at,
+            priority: priorities[[0, 0, 1, 1, 2][i]],
+            repeat: "Once",
+            sample: true,
+            done: i === 2 || i === 4 ? [d] : [],
+            completed: i === 2 || i === 4 ? { [d]: d } : {},
+          });
+          alerted.add(db.tasks.at(-1).id + at);
+        });
+        db.notes.push(
+          {
+            id: uid(),
+            title: "Shift handover",
+            body: "Confirm the final truck weight before closing the delivery. Leave a copy with the loading team.",
+            pin: false,
+            sample: true,
+          },
+          {
+            id: uid(),
+            title: "Delivery confirmation",
+            body: "Hello,\nThe delivery has been checked and recorded. Please let me know if you need the signed copy.",
+            pin: false,
+            sample: true,
+          },
+        );
+      }
+      persist();
+      go("home");
+    }
+    async function restore(f,merge=false) {
+      if (!f) return;
+      try {
+        let x = JSON.parse(await f.text());
+        const text = (s) => typeof s === "string",
+          id = (s) => text(s) && /^[a-z0-9]+$/.test(s),
+          valid = (d) => text(d) && /^\d{4}-\d\d-\d\d$/.test(d) && day(date(d)) === d,
+          tm = (t) => text(t) && /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
+        if (
+          !text(x.name) ||
+          !tm(x.start) ||
+          !tm(x.end) ||
+          x.start === x.end ||
+          !Array.isArray(x.notes) ||
+          !Array.isArray(x.tasks) ||
+          !x.logs ||
+          Array.isArray(x.logs) ||
+          typeof x.logs !== "object" ||
+          !Object.entries(x.logs).every(([d, s]) => valid(d) && text(s)) ||
+          !x.notes.every((n) => id(n.id) && text(n.title) && text(n.body) && typeof n.pin === "boolean") ||
+          !x.tasks.every(
+            (t) =>
+              id(t.id) &&
+              text(t.title) &&
+              valid(t.date) &&
+              (tm(t.time) || t.time === "") &&
+              priorities.includes(t.priority) &&
+              repeats.includes(t.repeat) &&
+              Array.isArray(t.done) &&
+              t.completed &&
+              typeof t.completed === "object" &&
+              t.done.every((d) => valid(d) && valid(t.completed[d])),
+          )
+        )
+          throw Error();
+        if(merge==='check')return migrate(x);if(merge===true)return mergeReview9(migrate(x));
+        if (confirm("Replace this workspace with the selected backup?")) {
+          const safe=migrate(x);if(!await snapshot('restore'))return;device10.sync=false;device10.meta={};device10.id=random10();conflicts10=[];await config10();db=safe;db.days??=normalWeek.slice();if(db.ot)db.ot.since=0;walletDate='';
+          recent = [];
+          watching = false;
+          draft = "";
+          if(!await persist())return;
+          go("home");
+          toast("Backup restored");
+        }
+      } catch {
+        if(merge==='check')return false;toast("Invalid backup. Choose a Pocket Desk ITools JSON file.");
+      }
+    }
+    document.addEventListener("keydown", (e) => {
+      if (!$("modal").open && e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        editTask();
+      }
+    });
+    document.addEventListener("dragover", (e) => e.preventDefault());
+    document.addEventListener("drop", (e) => e.preventDefault());
+    // Session clips, saved pins, reusable messages
+    const starters = () => [
+      {
+        id: uid(),
+        key: "/delivery",
+        title: "Delivery confirmation",
+        body: "Hello,\n\nThe delivery has been checked and recorded on {date}. Please let me know if you need a signed copy.\n\nBest regards,\n{name}",
+      },
+      {
+        id: uid(),
+        key: "/follow",
+        title: "Friendly follow-up",
+        body: "Hi,\n\nCould you please share an update on the request below when you have a moment?\n\nThank you,\n{name}",
+      },
+      {
+        id: uid(),
+        key: "/it",
+        title: "IT support update",
+        body: "Hello,\n\nI received your support request at {time}. I’ll review the issue and follow up with the next steps.\n\n{name}",
+      },
+      {
+        id: uid(),
+        key: "/ar",
+        title: "تأكيد الاستلام",
+        body: "مرحباً،\n\nتمّ استلام الطلب بتاريخ {date}. شكراً لتعاونكم.\n\n{name}",
+      },
+    ];
+    function migrate(x) { checkDailyData(x);
+      x.pins ??= [];
+      x.snips ??= starters();
+      if (
+        !Array.isArray(x.pins) ||
+        !Array.isArray(x.snips) ||
+        !x.pins.every(
+          (c) => typeof c.text === "string" && typeof c.id === "string" && /^[a-z0-9]+$/.test(c.id),
+        ) ||
+        !x.snips.every(
+          (s) =>
+            typeof s.key === "string" &&
+            /^\/[a-z0-9_-]{1,24}$/.test(s.key) &&
+            typeof s.title === "string" &&
+            typeof s.body === "string" &&
+            typeof s.id === "string" &&
+            /^[a-z0-9]+$/.test(s.id),
+        )
+      )
+        throw Error();
+      return x;
+    }
+    migrate(db);
+    let recent = [],
+      watching = false,
+      busy = false,
+      clipFilter = "",
+      draft = "",
+      snipSearch = "";
+    const clips = () => [...db.pins, ...recent];
+    function remember(text) {
+      text = text?.replace(/\r\n/g, "\n");
+      if (!text || !text.trim() || text.length > 20000 || db.pins.some((c) => c.text === text)) return;
+      recent = [{ id: uid(), text }, ...recent.filter((c) => c.text !== text)].slice(0, 30);
+      if (page === "clipsPage") refreshClips();
+    }
+    async function readClip(auto = false) {
+      if (busy) return;
+      busy = true;
+      try {
+        const s = window.bridgeKey
+          ? await window.readWorkClip(bridgeKey, auto ? "change" : "now")
+          : await navigator.clipboard.readText();
+        if (auto && !watching) return;
+        if (!s?.trim() || s.length > 20000) {
+          if (!auto) toast("No eligible text. Paste manually to add a clip.");
+          return;
+        }
+        remember(s);
+        if (!auto) toast("Clip added");
+      } catch {
+        if (!auto) toast("Use Add text and paste with Ctrl+V.");
+      } finally {
+        busy = false;
+      }
+    }
+    async function toggleWatch() {
+      if (!watching) {
+        if (
+          !confirm(
+            "Keep up to 30 copied texts in memory while Pocket Desk ITools runs? Sensitive text may be included. Pause before copying private information. Only pinned clips are saved.",
+          )
+        )
+          return;
+        await window.readWorkClip(bridgeKey, "begin");
+      }
+      watching = !watching;
+      if (page === "clipsPage") render();
+      else {
+        document.querySelector(".toolbar").outerHTML = toolbar();
+        focusTick();
+      }
+    }
+    setInterval(() => {
+      if (watching) readClip(true);
+    }, 700);
+    function clipAction(id, action) {
+      let c = clips().find((c) => c.id === id);
+      if (!c) return;
+      if (action === "copy") return copy(c.text);
+      if (action === "clean")
+        return copy(
+          c.text
+            .split(/\r?\n/)
+            .map((x) => x.split("\t").map(clean).join("\t"))
+            .filter((x) => x.trim())
+            .join("\n"),
+        );
+      if (action === "sheet") {
+        mode = 0;
+        sheet.a = c.text;
+        go("table");
+        return;
+      }
+      if (action === "snippet") {
+        editSnippet("", c.text);
+        return;
+      }
+      if (action === "view") {
+        pop("Clip details", "<textarea readonly rows=9 dir=auto>" + esc(c.text) + "</textarea>");
+        return;
+      }
+      let pin = db.pins.includes(c);
+      if (pin && action === "delete" && !confirm("Remove this pinned clip?")) return;
+      db.pins = db.pins.filter((x) => x !== c);
+      recent = recent.filter((x) => x !== c);
+      if (action === "pin") {
+        if (pin) recent = [c, ...recent].slice(0, 30);
+        else db.pins.unshift(c);
+      }
+      persist();
+      refreshClips();
+    }
+    function addClip() {
+      pop(
+        "Add text",
+        `<form id=newClip class="stack mt"><textarea id=clipInput dir=auto required maxlength=20000 autofocus placeholder="Paste text with Ctrl+V" rows=6></textarea><button class=primary>Add to clipboard</button></form>`,
+      );
+      $("newClip").onsubmit = (e) => {
+        e.preventDefault();
+        if (!$("clipInput").value.trim()) return;
+        remember($("clipInput").value);
+        $("modal").close();
+      };
+    }
+    function clipCards() {
+      const filtered = clips().filter((c) => c.text.toLowerCase().includes(clipFilter.toLowerCase()));
+      return (
+        filtered
+          .map((c) => {
+            const pin = db.pins.includes(c),
+              fn = (a) => "clipAction('" + c.id + "','" + a + "')";
+            return `<section class=clip><div class=between><span class="pill ${pin ? "green" : "soft"}">${pin ? "★ Pinned" : "Session"} · ${c.text.length} characters</span><div class=row>${icon(pin ? "Unpin" : "Pin", "pin", fn("pin"))}${icon("Remove", "x", fn("delete"))}</div></div><p class=clipbody dir=auto>${esc(c.text)}</p><div class="row wrap">${btn("Copy", fn("copy"), "primary", "copy")}${btn("Clean & copy", fn("clean"))}${btn("To Excel", fn("sheet"))}${btn("Make shortcut", fn("snippet"))}${btn("View", fn("view"), "plain")}</div></section>`;
+          })
+          .join("") ||
+        empty(
+          "clipsPage",
+          clipFilter ? "No matching clips" : "Your clipboard is ready",
+          "Add text here or copy a result inside Pocket Desk ITools.",
+        )
+      );
+    }
+    function refreshClips() {
+      if ($("clipList")) {
+        $("clipList").innerHTML = clipCards();
+        $("clipCount").textContent = db.pins.length + " pinned · " + recent.length + " recent";
+      }
+    }
+    function clipsPage() {
+      return (
+        pageHeading(
+          "Clipboard",
+          "Pin useful text, clean it or turn it into a shortcut.",
+          btn("Add text", "addClip()", "primary", "plus"),
+        ) +
+        `<section class=stack><div class=between><div><h3>${watching ? "Windows history is on" : "Private by default"}</h3><p class=muted>${watching ? "Pause before copying passwords or private details." : "Keep 30 recent texts in memory. Only pins survive closing."}</p></div><div class="row wrap">${window.bridgeKey ? btn(watching ? "Pause history" : "Enable history", "toggleWatch()", "soft") : ""}${btn("Get clipboard", "readClip()", "", "copy")}</div></div><div class="between wrap"><input type=search placeholder="Search clips" aria-label="Search clips" value="${esc(clipFilter)}" oninput="clipFilter=this.value;refreshClips()"><small id=clipCount>${db.pins.length} pinned · ${recent.length} recent</small>${btn("Clear recent", "recent=[];refreshClips()", "plain")}</div></section><div class="grid half mt" id=clipList>${clipCards()}</div>`
+      );
+    }
+    const expand = (s) =>
+      s.body.replace(
+        /\{(name|date|time)\}/g,
+        (_, k) => ({ name: db.name, date: day(), time: time(new Date()) })[k],
+      );
+    function snippetAction(id, action) {
+      const s = db.snips.find((x) => x.id === id);
+      if (action === "copy") return copy(expand(s));
+      if (action === "edit") return editSnippet(id);
+      draft = expand(s);
+      $("draft").value = draft;
+      $("draft").focus();
+    }
+    function snippetList() {
+      return (
+        db.snips
+          .filter((s) =>
+            (s.title + " " + s.key + " " + s.body).toLowerCase().includes(snipSearch.toLowerCase()),
+          )
+          .map((s) => {
+            const fn = (a) => "snippetAction('" + s.id + "','" + a + "')";
+            return `<div class=task><div class=grow><button class="soft shortcut" onclick="${fn("use")}">${esc(s.key)}</button> <b>${esc(s.title)}</b></div>${icon("Copy expanded text", "copy", fn("copy"))}${icon("Edit shortcut", "edit", fn("edit"))}</div>`;
+          })
+          .join("") || '<p class="muted mt">No matching shortcuts</p>'
+      );
+    }
+    function snippets() {
+      return (
+        pageHeading(
+          "Text expander",
+          "Type a shortcut followed by Space in Pocket Desk ITools notes, report comments or the editor below.",
+          btn("New shortcut", "editSnippet()", "primary", "plus"),
+        ) +
+        `<div class="grid half"><section><div class=between><h2>My shortcuts</h2><small>${db.snips.length} saved</small></div><input class=mt style="width:100%" type=search placeholder="Find a reply or shortcut" aria-label="Search shortcuts" value="${esc(snipSearch)}" oninput="snipSearch=this.value;$('snipList').innerHTML=snippetList()"><div id=snipList>${snippetList()}</div></section>
+ <section class=stack><h2>Message editor</h2><p class=muted>Choose a shortcut or type <b>/delivery</b> and press Space. Edit the result before copying.</p><textarea id=draft dir=auto rows=10 placeholder="Start typing…" oninput="draft=this.value">${esc(draft)}</textarea><div class="row wrap">${btn("Copy message", "copy(draft)", "primary", "copy")}${btn("Save as shortcut", "editSnippet('',draft)")}${btn("Clear", "draft=$('draft').value=''", "plain")}</div><div class=subtle>${window.hasHotkey ? "From another Windows app, press Ctrl+Alt+Space. Enter a shortcut and press Enter. Return to your app and paste." : "Press Ctrl+K in Pocket Desk ITools, enter a shortcut and press Enter to copy. Paste the result into any app."}</div></section></div>`
+      );
+    }
+    document.addEventListener("keydown", (e) => {
+      let t = e.target;
+      if (
+        e.key !== " " ||
+        e.isComposing ||
+        !(t.id === "draft" || t.id === "bodyText" || (t.matches("#main textarea") && page === "report")) ||
+        t.selectionStart !== t.selectionEnd
+      )
+        return;
+      let m = t.value.slice(0, t.selectionStart).match(/(?:^|\s)(\/[a-z0-9_-]+)$/i);
+      let s = m && db.snips.find((x) => x.key === m[1].toLowerCase());
+      if (!s) return;
+      e.preventDefault();
+      t.setRangeText(expand(s), t.selectionStart - m[1].length, t.selectionStart, "end");
+      t.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    function editSnippet(id = "", value = "") {
+      const s = db.snips.find((x) => x.id === id) || { body: value };
+      pop(
+        id ? "Edit shortcut" : "New shortcut",
+        `<form id=snipForm class="stack mt">${field("Shortcut", "shortKey", s.key || "/", "text", "autofocus required maxlength=25")}${field("Title", "shortTitle", s.title, "text", "required maxlength=70")}<label>Message<textarea dir=auto id=shortBody required rows=6 maxlength=20000>${esc(s.body)}</textarea></label><small>Insert {name}, {date} or {time} to fill them in automatically.</small><p class=danger id=snipError></p><div class=between>${id ? btn("Delete", "removeItem('snips','" + id + "')", "plain danger") : "<span></span>"}<button class=primary>Save shortcut</button></div></form>`,
+      );
+      $("snipForm").onsubmit = (e) => {
+        e.preventDefault();
+        let key = $("shortKey").value.trim().toLowerCase(),
+          body = $("shortBody").value,
+          title = $("shortTitle").value.trim();
+        if (
+          !/^\/[a-z0-9_-]{1,24}$/.test(key) ||
+          !title ||
+          !body.trim() ||
+          db.snips.some((x) => x.key === key && x.id !== id)
+        )
+          return ($("snipError").textContent = "Enter a unique shortcut like /reply1, a title and message.");
+        db.snips = [{ key, body, title, id: id || uid() }, ...db.snips.filter((x) => x.id !== id)];
+        snipSearch = "";
+        $("modal").close();
+        persist();
+        go("snippets");
+      };
+    }
+    // Command palette and focus sessions
+    $("modal").addEventListener("close", () => {
+      if (!$("modal").open) {
+        cmds = [];
+        $("modal").replaceChildren();
+      }
+    });
+    let deadline = 0,
+      remaining = 0,
+      sessionMinutes = 25,
+      cmds = [],
+      selected = 0;
+    function focusStart(n) {
+      sessionMinutes = n;
+      remaining = 0;
+      deadline = Date.now() + n * 60000;
+      focusTick();
+    }
+    function focusPause() {
+      if (deadline) {
+        remaining = Math.max(0, deadline - Date.now());
+        deadline = 0;
+      } else if (remaining) {
+        deadline = Date.now() + remaining;
+        remaining = 0;
+      } else focusStart(sessionMinutes);
+      focusTick();
+    }
+    function focusTick() {
+      if (deadline && deadline <= Date.now()) {
+        deadline = 0;
+        notifyDesk('Pocket Desk ITools',tr('Time for a short break.','حان وقت الاستراحة.'));
+        toast("Session complete. Time for a short break.", 15000);
+      }
+      let sec = Math.ceil((deadline ? deadline - Date.now() : remaining) / 1000);
+      if ($("timerLabel"))
+        $("timerLabel").textContent =
+          sec > 0
+            ? (deadline ? "Pause  " : "Resume  ") + pad(Math.floor(sec / 60)) + ":" + pad(sec % 60)
+            : "Focus · " + sessionMinutes + " min";
+      if ($("stopTimer")) $("stopTimer").hidden = !sec;
+    }
+    setInterval(focusTick, 500);
+    function themeToggle() {
+      db.dark = !db.dark;
+      document.body.classList.toggle("night", db.dark);
+      persist();
+    }
+    function toolbar() {
+      return `<div class="between wrap toolbar"><button id=tools8 onclick="browse8()">${ic('home')}${tr('Tools','الأدوات')}</button><button aria-label="Search" class=launcher onclick="openPalette()">${ic("searchIcon")}<span>Commands & search</span><kbd>Ctrl K</kbd></button><div class=row>${btn(ar()?'English':'العربية','changeLanguage()','soft')}${watching ? btn("History on", "toggleWatch()", "green") : ""}<button class=timerButton onclick="focusPause()">${ic("clock")}<span id=timerLabel>Focus · 25 min</span></button><span id=stopTimer hidden>${icon("Reset timer", "x", "remaining=deadline=0;focusTick()")}</span>${icon("Mini Pocket Desk ITools","mini","desktop('mini')")}${window.desktopTool?icon("Hide to system tray","tray","desktop('tray')"):''}${icon("Switch light or dark mode", "moon", "themeToggle()")}</div></div>`;
+    }
+    function openPalette() { if(locked10)return;
+      if ($("modal").open) {
+        if ($("commandInput")) $("commandInput").focus();
+        return;
+      }
+      pop(
+        "Quick commands",
+        `<input id=commandInput aria-label="Command" autocomplete=off class=mt style="width:100%" autofocus placeholder="Try task Check toner, /delivery or calc 24 * 1.6" oninput="suggest()"><div id=shortcutHints>${["calc 24 * 1.6", "hours 07:00 17:30", "focus 15", "/delivery"].map((x) => btn(x, "fillExample('" + x + "')", "soft")).join("")}</div><div id=commands></div><small>↑ ↓ Select &nbsp; · &nbsp; Enter Run &nbsp; · &nbsp; Esc Close${window.hasHotkey ? " &nbsp; · &nbsp; Ctrl+Alt+Space from Windows" : ""}</small>`,
+      );
+      suggest();
+      $("commandInput").focus();
+    }
+    window.openPalette = openPalette;
+    function fillExample(x) {
+      $("commandInput").value = x;
+      suggest();
+      $("commandInput").focus();
+    }
+    function suggest() {
+      const q = $("commandInput").value.trim(),
+        low = q.toLowerCase(),
+        matches = low.match(/^(note|task|focus|calc|hours|convert)\s+(.+)$/);
+      selected = 0;
+      cmds = [];
+      const add = (label, help, run, i = "next") => cmds.push({ label, help, run, i });
+      if(!q||'quick add'.includes(low))add(tr('Quick add','إضافة سريعة'),tr('Income, expense, task or note','دخل أو مصروف أو مهمة أو ملاحظة'),quick9,'plus')
+      const answer = (s) => add(s, "Copy result", () => copy(s), "copy");
+      if (matches) {
+        let type = matches[1],
+          v = q.slice(type.length).trim(),
+          n = Number(v);
+        if (type === "task" && v.length <= 150)
+          add(
+            "Add task · " + v,
+            "Today · Normal priority",
+            () => {
+              db.tasks.unshift({
+                title: v,
+                id: uid(),
+                date: day(),
+                time: "",
+                priority: "Normal",
+                repeat: "Once",
+                done: [],
+                completed: {},
+              });
+              filter = "Today";
+              persist();
+              go("tasks");
+            },
+            "tasks",
+          );
+        if (type === "note")
+          add(
+            "Save note · " + v,
+            "Quick notes",
+            () => {
+              db.notes.unshift({ title: "Quick note · " + time(new Date()), id: uid(), body: v, pin: false });
+              persist();
+              go("notes");
+            },
+            "notes",
+          );
+        if (type === "focus" && Number.isInteger(n) && n > 0 && n <= 180)
+          add("Start " + n + " minute session", "Focus timer", () => focusStart(n), "clock");
+        if (type === "calc") {
+          let m = v.match(/^(-?\d*\.?\d+)\s*([+*/x-])\s*(-?\d*\.?\d+)$/i);
+          if (m) {
+            let a = +m[1],
+              b = +m[3],
+              r = { "+": a + b, "-": a - b, "*": a * b, "/": a / b, x: a * b }[m[2].toLowerCase()];
+            if (Number.isFinite(r)) answer(String(+r.toFixed(8)));
+          }
+        }
+        if (type === "hours") {
+          let z = v.split(/\s+/);
+          if (z.length === 2 && z.every((x) => /^([01]\d|2[0-3]):[0-5]\d$/.test(x)))
+            answer(duration((mins(z[1]) - mins(z[0]) + 1440) % 1440));
+        }
+        if (type === "convert") {
+          let m = v.match(/^([0-9]*\.?\d+)\s*([a-z]+)\s+(?:to\s+)?([a-z]+)$/i);
+          if (m)
+            for (let g of Object.values(groups)) {
+              let keys = Object.keys(g),
+                find = (k) => keys.find((x) => x.toLowerCase() === k.toLowerCase()),
+                a = find(m[2]),
+                b = find(m[3]);
+              if (a && b) answer(+((+m[1] * g[a]) / g[b]).toFixed(6) + " " + b);
+            }
+        }
+      }
+      if (!q) {
+        add("Create a task", "Set a priority and reminder", () => editTask(), "tasks");
+        add("Save a quick note", "Type note followed by your text", () => editNote(), "notes");
+        add("Start a focus session", "25 minutes", () => focusStart(25), "clock");
+      }
+      if (q) {
+        db.snips
+          .filter((x) => (x.key + " " + x.title).toLowerCase().includes(low))
+          .forEach((s) => add(s.key + " · " + s.title, expand(s), () => copy(expand(s)), "snippets"));
+        db.notes
+          .filter((x) => (x.title + " " + x.body).toLowerCase().includes(low))
+          .slice(0, 4)
+          .forEach((x) => add("Copy · " + x.title, x.body, () => copy(x.body), "notes"));
+        db.tasks
+          .filter((t) => t.title.toLowerCase().includes(low))
+          .slice(0, 4)
+          .forEach((t) => add(t.title, "Edit task · " + t.date, () => editTask(t.id), "tasks"));
+        clips()
+          .filter((c) => c.text.toLowerCase().includes(low))
+          .slice(0, 4)
+          .forEach((c) => add("Copy clip", c.text, () => copy(c.text), "clipsPage"));
+      }
+      Object.entries(pages)
+        .filter(([k, v]) => (v.toLowerCase().includes(low)||ar()&&arab(v).includes(low)))
+        .forEach(([k, v]) => add(v, "Open tool", () => shortcut(k), k));
+      for (let example of [
+        "task Verify pickups",
+        "note Order paper",
+        "calc 24 * 1.6",
+        "hours 07:00 17:30",
+        "convert 3500g kg",
+        "focus 15",
+        "/delivery",
+      ]) {
+        if (q && example.startsWith(low) && example !== low)
+          add(example, "Try this command", () => {}, "searchIcon"), (cmds.at(-1).example = example);
+      }
+      $("commands").innerHTML =
+        cmds
+          .map(
+            ({ label, help, i }, j) =>
+              `<button class="${j === 0 ? "sel" : ""}" onclick="runCommand(${j})"><span class=square>${ic(i)}</span><span class=grow><b>${esc(label)}</b><small>${esc(help)}</small></span>${ic("next")}</button>`,
+          )
+          .join("") || "<p class=empty>No matches. Try calc 8 * 12, hours 07:00 16:00 or focus 15.</p>";
+      $("commands").scrollTop = 0;
+    }
+    function runCommand(j) {
+      let c = cmds[j];
+      if (!c) return;
+      if (c.example) {
+        $("commandInput").value = c.example;
+        suggest();
+        $("commandInput").focus();
+        return;
+      }
+      $("modal").close();
+      c.run();
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.key.toLowerCase() === "k" && !e.shiftKey) {
+        e.preventDefault();
+        openPalette();
+        return;
+      }
+      if (!$("modal").open || e.target.id !== "commandInput" || !cmds.length) return;
+      if (e.key === "Enter") {
+        e.preventDefault();
+        runCommand(selected);
+      }
+      if (["ArrowDown", "ArrowUp"].includes(e.key)) {
+        e.preventDefault();
+        selected = (selected + (e.key === "ArrowDown" ? 1 : -1) + cmds.length) % cmds.length;
+        Array.from($("commands").children).forEach((el, j) => {
+          el.classList.toggle("sel", j === selected);
+          if (j === selected) el.scrollIntoView({ block: "nearest" });
+        });
+      }
+    });
+
+    render();detectCloud();localizeApp();boot10();
+  </script>
+</html>
