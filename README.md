@@ -1,6 +1,6 @@
 # Pocket Desk ITools
 
-**An English and Arabic workspace for everyday office tasks, inventory checks and personal expenses.**
+**An English and Arabic workspace for everyday office tasks, inventory checks and personal expenses built by AI.**
 
 Windows 11 x64 · Android 8+ · Browser · **v1.0 preview**
 
