@@ -10,7 +10,7 @@ Windows 11 x64 · Android 8+ · Browser · **v1.0 preview**
 
 ## Why I built it
 
-Working in IT support and warehouse administration, I often had to follow a single discrepancy across several tools. A delivery note arrived as a screenshot, the stock count lived in a spreadsheet, and the follow-up had to make it into a handover.
+Working in IT support and administration, I often had to follow a single discrepancy across several tools. A delivery note arrived as a screenshot, the stock count lived in a spreadsheet, and the follow-up had to make it into a handover.
 
 I built Pocket Desk ITools to bring those steps together. You can read a screenshot locally, turn a line into a task, compare stock lists by item code and include the result in your daily report. The core tools work offline without an account.
 
@@ -75,12 +75,6 @@ Use **Add** to capture a task, note, transaction, screenshot or meeting. On desk
 ![Arabic wallet with a right-to-left layout](docs/arabic.png)
 
 Switch languages from the toolbar. Personal content remains in its original language. Some example content and technical messages are in English.
-
-## Upgrading from v0.9
-
-Export your workspace before upgrading. Windows reuses the existing WorkMate profile. Android v1.0 installs alongside v0.9 under a separate preview ID. Import the previous backup and check your balances and tasks before removing the old app. A full restore replaces the receiving workspace. Use **Merge records** to review individual items instead.
-
-See [backup and recovery](BACKUP.md) for what transfers between devices. Clipboard monitoring is optional on Windows. OCR runs locally. Optional AI writing actions require a separately configured local Ollama service.
 
 ## Build from source
 
